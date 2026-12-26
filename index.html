@@ -190,8 +190,8 @@
 <img src="p5.jpg" style="width:100%;height:180px;object-fit:cover;display:block">
 </div>
 
-<div class="en"><h2>Ask me</h2></div>
-<div class="zh"><h2>问我</h2></div>
+<div class="en"><h2>Ask my AI</h2><p>This is an AI assistant answering from my real log. Not me in person.</p></div>
+<div class="zh"><h2>问我的AI</h2><p>这是AI按我的真实日志回答，不是我本人。</p></div>
 <div style="margin:16px 0">
 <div id="chatlog" style="font-size:16px;margin-bottom:12px"></div>
 <input id="chatinput" placeholder="Ask about life in Suzhou..." style="width:75%;padding:10px;font:inherit;border:1px solid #ccc">
@@ -205,7 +205,7 @@ async function ask(){
   try{
     const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
     const d=await r.json();
-    log.innerHTML += '<p><b>Jiu:</b> '+(d.reply||'...')+'</p>';
+    log.innerHTML += '<p><b>AI:</b> '+(d.reply||'...')+'</p>';
   }catch(e){ log.innerHTML += '<p>...</p>'; }
 }
 </script>
